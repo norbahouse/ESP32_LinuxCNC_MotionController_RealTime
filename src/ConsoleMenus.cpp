@@ -521,16 +521,16 @@ void registerConsoleCmds()
             if (result.count("s")) { miso_pin = result["s"].as<int>(); }
             if (miso_pin < 0 || miso_pin > 128 ) { printf_P(PSTR("Invalid or missing MISO pin (0>128)\n")); return EXIT_FAILURE;}
             
-            if (result.count("i")) { miso_pin = result["i"].as<int>(); }
+            if (result.count("i")) { mosi_pin = result["i"].as<int>(); }
             if (mosi_pin < 0 || mosi_pin > 128 ) { printf_P(PSTR("Invalid or missing MOSI pin (0>128)\n")); return EXIT_FAILURE;}
 
-            if (result.count("c")) { miso_pin = result["c"].as<int>(); }
+            if (result.count("c")) { sck_pin = result["c"].as<int>(); }
             if (sck_pin < 0 || sck_pin > 128 ) { printf_P(PSTR("Invalid or missing SCK pin (0>128)\n")); return EXIT_FAILURE;}
 
-            if (result.count("e")) { miso_pin = result["e"].as<int>(); }
+            if (result.count("e")) { cs_pin = result["e"].as<int>(); }
             if (cs_pin < 0 || cs_pin > 128 ) { printf_P(PSTR("Invalid or missing Chip Select pin (0>128)\n")); return EXIT_FAILURE;}
 
-            if (result.count("t")) { miso_pin = result["t"].as<int>(); }
+            if (result.count("t")) { int_pin = result["t"].as<int>(); }
             if (int_pin < 0 || int_pin > 128 ) { printf_P(PSTR("Invalid or missing Interrupt pin (0>128)\n")); return EXIT_FAILURE;}
 
             configSpiMosiPin = mosi_pin;
